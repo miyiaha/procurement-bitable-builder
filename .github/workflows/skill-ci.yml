@@ -1,0 +1,20 @@
+name: skill-ci
+
+# 提交与 PR 自动跑技能自带校验，防止公式口径、内部链接与结构路由漂移。
+# 本地无 runner 时用 bash scripts/ci-local.sh 预演同一命令（干净检出 + Node 20 + test.sh）。
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 公式 / 链接 / 结构 / 字段校验（与 scripts/ci-local.sh 同一命令）
+        run: bash scripts/test.sh
