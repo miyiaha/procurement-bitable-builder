@@ -2,7 +2,7 @@
 
 ## 提交前必须做
 
-1. 跑校验：`bash scripts/test.sh`，四段应全绿（公式 / 内部链接 / 结构与路由 / 字段级 schema，合计 540 项）。
+1. 跑校验：`bash scripts/test.sh`，四段应全绿（公式 / 内部链接 / 结构与路由 / 字段级 schema）。
 2. 改文档必须加断言：新增或修改的规则，要能在 `scripts/verify_structure.mjs` 里用一条 `check(...)` 复现，否则下一个人改回去没人发现。
 3. 改版本号要同步四处：`SKILL.md` frontmatter、`README.md` 版本行、`verify_formulas.mjs` 与 `verify_structure.mjs` 里的版本断言。
 
